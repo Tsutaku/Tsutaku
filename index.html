@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Lite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-yt">▶</span> YT Lite
+    </div>
+    <form id="search-form" class="search-bar">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Rechercher une vidéo..."
+        autocomplete="off"
+      />
+      <button type="submit">Rechercher</button>
+    </form>
+  </header>
+
+  <div id="api-key-banner" class="api-key-banner">
+    <p>Entrez votre clé API YouTube Data v3 pour commencer :</p>
+    <div class="api-key-row">
+      <input type="text" id="api-key-input" placeholder="AIza..." />
+      <button id="api-key-save">Enregistrer</button>
+    </div>
+    <p class="api-key-hint">
+      Obtenez une clé gratuite sur
+      <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>
+      (activer l'API « YouTube Data API v3 »).
+    </p>
+  </div>
+
+  <main>
+    <div id="player-section" class="player-section hidden">
+      <div class="player-wrapper">
+        <iframe
+          id="yt-player"
+          src=""
+          title="Lecteur YouTube"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div id="player-info">
+        <h2 id="player-title"></h2>
+        <p id="player-channel"></p>
+      </div>
+      <button id="close-player">✕ Fermer le lecteur</button>
+    </div>
+
+    <div id="results-grid" class="results-grid"></div>
+
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon">▶</div>
+      <p>Recherchez une vidéo pour commencer</p>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <div id="error-msg" class="error-msg hidden"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
